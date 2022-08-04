@@ -14,13 +14,17 @@ h1 {
 }
 
 a {
-    color: rgb(38, 0, 173);
+    color: rgb(45, 8, 207);
     font-weight: bold;
     text-decoration: none;
 }
 
 p {
     text-indent: 30px;
+}
+
+.noindent {
+    text-indent: 0;
 }
 
 /* change text highlight */
@@ -36,7 +40,7 @@ p {
 
 .posts {
     border-radius: 16px;
-    background-color: rgb(38, 0, 173);
+    background-color: rgb(45, 8, 207);
     padding: 2%;
     margin-bottom: 2%;
     width: 25%;
@@ -46,7 +50,7 @@ p {
     padding-left: 10px;
     padding-right: 10px;
     padding-bottom: 10px;
-    border-color: rgb(38, 0, 155);
+    /* border-color: rgb(45, 8, 207); */
     border-style: solid;
     border-radius: 16px;
 }
