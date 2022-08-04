@@ -9,22 +9,44 @@ const path = require('path')
 const publicDir = path.join(__dirname, 'public')
 var blogHome;
 
-function getPostElement(title, description, file) {
+function getPostElement(title, description, file, date) {
     return `
     <div class="post">
         <h3>${title}</h3>
+        <p class="tagline noindent">${date}</p>
         <p>${description}</p>
-        <a style="color:white" href="blog/${file}">read now ></a>
+        <a style="color:white; display: inline-block;" href="blog/${file}">read now ></a>
     </div>
     `
 }
 
+let months = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sept',
+    'Oct',
+    'Nov',
+    'Dec'
+]
 function loadBlog() {
+    //YY MM DD
     var blog = fs.readFileSync(`${publicDir}/blog/blog.html`).toString()
     var postsList = [];
     fs.readdirSync(`${publicDir}/blog/posts`).forEach(folder => {
         const data = JSON.parse(fs.readFileSync(`${publicDir}/blog/posts/${folder}/data.json`));
-        postsList.push([data.date, getPostElement(data.title, data.description, folder)])
+        var date = data.date.split('-')
+        var month = months[parseInt(date[1]) - 1]
+        var day = date[2]
+        var year = date[0]
+        var dateString = `${month} ${day} ${year}`
+
+        postsList.push([data.date, getPostElement(data.title, data.description, folder, dateString)])
         postsList.sort((a, b) => {
             return new Date(b[0]) - new Date(a[0])
         });
