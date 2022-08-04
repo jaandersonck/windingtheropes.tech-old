@@ -1,6 +1,6 @@
                 <div class="post">
                     <h3>css is dum</h3>
-                    <span class="author">Tanner Robertson</span>
+                    <span class="author">Jack</span>
                     <p>i really hate writing placeholder descriptions, they're annoying</p>
                     <br>
                     <span class="bottomright"><a style="color:white; display: inline-block;" href="blog/${file}">read now ></a></span>
@@ -25,7 +25,7 @@
                 </div>
                 <div class="post">
                     <h3>last one finally</h3>
-                    <span class="author">Jeff The Rock</span>
+                    <span class="author">Jeff</span>
                     <p>yay its the last description i can rest in peace now wait no i still have to actually do the css
                     </p>
                     <br>
