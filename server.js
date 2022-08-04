@@ -40,7 +40,9 @@ function loadBlog() {
     //YY MM DD
     var blog = fs.readFileSync(`${publicDir}/blog/blog.html`).toString()
     var postsList = [];
-    fs.readdirSync(`${publicDir}/blog/posts`).forEach(folder => {
+    let postsDir = fs.readdirSync(`${publicDir}/blog/posts`)
+    for (let folder of postsDir){ 
+        if(folder == 'latest') {continue}
         const data = JSON.parse(fs.readFileSync(`${publicDir}/blog/posts/${folder}/data.json`));
         var date = data.date.split('-')
         var month = months[parseInt(date[1]) - 1]
@@ -48,7 +50,7 @@ function loadBlog() {
         var year = date[0]
         var dateString = `${month} ${day} ${year}`
 
-        postsList.push([data.date, getPostElement(data.title, data.description, folder, dateString)])
+        postsList.push([data.date, getPostElement(data.title, data.description, folder, dateString), folder])
         postsList.sort((a, b) => {
             return new Date(b[0]) - new Date(a[0])
         });
@@ -57,9 +59,16 @@ function loadBlog() {
             res.sendFile(`${publicDir}/blog/posts/${folder}/post.html`)
         })
 
-    })
-    let posts = postsList.map(post => post[1]).join('\n')
-    blog = blog.replace('{POSTS}', posts)
+    }
+    let posts = postsList.map(post => post[1])
+
+    // Always redirect /blog/latest to the latest post
+    let latestPostFolder = postsList.map(post => post[2])[0].toString();
+    app.get('/blog/latest', (req, res) => {
+        res.redirect(`/blog/${latestPostFolder}`)
+    });
+
+    blog = blog.replace('{POSTS}', posts.join('\n'))
     blogHome = blog;
 }
 
