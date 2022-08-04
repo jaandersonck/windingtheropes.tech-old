@@ -78,7 +78,9 @@ p {
 
 .date {
     font-size: 0.8em;
-    color: rgb(155, 155, 155);
+    color: rgb(200, 200, 200);
+    display: inline;
+    float: right;
 }
 
 .tagline {

@@ -15,9 +15,9 @@ function getPostElement(title, description, file, date) {
     return `
     <div class="post">
         <h3>${title}</h3>
-        <p class="tagline noindent">${date}</p>
         <p>${description}</p>
         <a style="color:white; display: inline-block;" href="blog/${file}">read now ></a>
+        <span class="date noindent">${date}</span>
     </div>
     `
 }
