@@ -19,6 +19,10 @@ a {
     text-decoration: none;
 }
 
+p {
+    text-indent: 30px;
+}
+
 /* change text highlight */
 
 ::selection {
