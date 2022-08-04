@@ -83,6 +83,10 @@ p {
     float: right;
 }
 
+.author {
+    font-size: 0.8em;
+}
+
 .tagline {
     color: rgb(200, 200, 200);
 }

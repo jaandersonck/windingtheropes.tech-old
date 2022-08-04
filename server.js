@@ -11,13 +11,13 @@ const path = require('path')
 const publicDir = path.join(__dirname, 'public')
 var blogHome;
 
-function getPostElement(title, description, file, date) {
+function getPostElement(title, description, file, date, author) {
     return `
     <div class="post">
         <h3>${title}</h3>
         <p>${description}</p>
         <a style="color:white; display: inline-block;" href="blog/${file}">read now ></a>
-        <span class="date noindent">${date}</span>
+        <span class="date">${date}</span>
     </div>
     `
 }
