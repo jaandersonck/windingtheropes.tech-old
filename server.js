@@ -21,15 +21,21 @@ function getPostElement(title, description, file) {
 
 function loadBlog() {
     var blog = fs.readFileSync(`${publicDir}/blog/blog.html`).toString()
-    var postsList = ``;
+    var postsList = [];
     fs.readdirSync(`${publicDir}/blog/posts`).forEach(folder => {
         const data = JSON.parse(fs.readFileSync(`${publicDir}/blog/posts/${folder}/data.json`));
-        postsList += getPostElement(data.title, data.description, folder);
+        postsList.push([data.date, getPostElement(data.title, data.description, folder)])
+        postsList.sort((a, b) => {
+            return new Date(b[0]) - new Date(a[0])
+        });
+
         app.get(`/blog/${folder}`, (req, res) => {
             res.sendFile(`${publicDir}/blog/posts/${folder}/post.html`)
         })
+
     })
-    blog = blog.replace('{POSTS}', postsList)
+    let posts = postsList.map(post => post[1]).join('\n')
+    blog = blog.replace('{POSTS}', posts)
     blogHome = blog;
 }
 
