@@ -1,9 +1,11 @@
+const e = require('express')
 const express = require('express')
 const app = express()
 
 const port = 80
 
 const fs = require('fs')
+const { platform } = require('os')
 const path = require('path')
 
 const publicDir = path.join(__dirname, 'public')
@@ -62,36 +64,82 @@ function loadBlog() {
 }
 
 // ROUTES
+
+
+
+const ignore = fs.readFileSync(path.join(publicDir, '.ignore')).toString().split('\n')
+function includesIgnore(str, dir = false) {
+    if (dir) {
+        for (let i in ignore) {
+            if (`${str}/`.includes(ignore[i])) {
+                return true;
+            }
+        }
+    }
+    else {
+        for (let i in ignore) {
+            if (str.includes(ignore[i])) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+function serveFiles()
+{
+    function readDir(dir) {
+        let dirFiles = fs.readdirSync(dir)
+        let safePath = dir.replace(`${publicDir}`, '')
+        for (let file of dirFiles) {
+            let relativePath = path.join(safePath, file).replace(/\\/g, '/')
+            if (fs.lstatSync(path.join(dir, file)).isDirectory()) {
+                if (includesIgnore(file, true)) {
+                    continue;
+                }
+                readDir(path.join(dir, file))
+                continue;
+            }
+            else {
+                if (includesIgnore(file) || file == '.ignore') {
+                    continue;
+                }
+            }
+    
+            // Safe path is the path that will be used in the route, and relativepath is the exact path of the item relative to the public directory.
+            // Safe path removes .html for cleaner routes, but relative path still needs this to serve the associated file.
+            let safeFilePath = relativePath;
+            if (safeFilePath.endsWith('.html')) {
+                safeFilePath = safeFilePath.replace('.html', '')
+            }
+            if (safeFilePath.startsWith('/')) {
+                safeFilePath = safeFilePath.substring(1)
+            }
+            app.get(`/${safeFilePath}`, (req, res) => {
+                res.sendFile(`${publicDir}/${relativePath}`)
+            })
+        }
+    }
+    readDir(publicDir);
+}
+// ROOT
 app.get(`/`, (req, res) => {
     res.sendFile(`${publicDir}/index.html`)
 })
-app.get(`/contact`, (req, res) => {
-    res.sendFile(`${publicDir}/contact.html`)
-})
-app.get(`/portfolio`, (req, res) => {
-    res.sendFile(`${publicDir}/portfolio.html`)
-})
+// SIMPLE ROUTES UNDER PUBLIC FOLDER
+serveFiles();
 
-// BLOG
+
+// BLOG/ ROUTES
 loadBlog();
 app.get(`/blog`, (req, res) => {
     res.send(blogHome);
 })
 
-// SOURCES
-app.get(`/style.css`, (req, res) => {
-    res.sendFile(`${publicDir}/style.css`)
-})
-fs.readdirSync(`${publicDir}/media`).forEach(file => {
-    app.get(`/media/${file}`, (req, res) => {
-        res.sendFile(`${publicDir}/media/${file}`)
-    })
-})
-
+// 404 ROUTE
 app.get('*', function (req, res) {
     res.send(fs.readFileSync(`${publicDir}/404.html`).toString().replace('{URL}', req.url))
 });
 
 app.listen(port, () => {
-    console.log(`Example app listening on port ${port}`)
+    console.log(`windingtheropes.tech listening on port ${port}.`)
 })
