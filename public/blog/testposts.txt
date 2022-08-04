@@ -1,29 +1,34 @@
-<link rel="stylesheet" href="../style.css">
-<div class="post">
-    <h3>css is dum</h3>
-    <p>i really hate writing placeholder descriptions, they're annoying</p>
-    <br>
-    <span class="bottomright"><a style="color:white; display: inline-block;" href="blog/${file}">read now ></a></span>
-    <span class="date noindent bottomleft">Aug 04 2022</span>
-</div>
-<div class="post">
-    <h3>i hate css</h3>
-    <p>can i please stop i really dont like this why do i do this to myself why i require mental help please somebody this is a long string</p>
-    <br>
-    <span class="bottomright"><a style="color:white; display: inline-block;" href="blog/${file}">read now ></a></span>
-    <span class="date noindent bottomleft">Aug 04 2022</span>
-</div>
-<div class="post">
-    <h3>why does css exist</h3>
-    <p>ok no this ones invalid css is incredibly important to website design, but i digress</p>
-    <br>
-    <span class="bottomright"><a style="color:white; display: inline-block;" href="blog/${file}">read now ></a></span>
-    <span class="date noindent bottomleft">Aug 04 2022</span>
-</div>
-<div class="post">
-    <h3>last one finally</h3>
-    <p>yay its the last description i can rest in peace now wait no i still have to actually do the css</p>
-    <br>
-    <span class="bottomright"><a style="color:white;" href="blog/${file}">read now ></a></span>
-    <span class="date noindent bottomleft">Aug 04 2022</span>
-</div>
+                <div class="post">
+                    <h3>css is dum</h3>
+                    <span class="author">Tanner Robertson</span>
+                    <p>i really hate writing placeholder descriptions, they're annoying</p>
+                    <br>
+                    <span class="bottomright"><a style="color:white; display: inline-block;" href="blog/${file}">read now ></a></span>
+                    <span class="date noindent bottomleft">Aug 04 2022</span>
+                </div>
+                <div class="post">
+                    <h3>i hate css</h3>
+                    <span class="author">Joe</span>
+                    <p>can i please stop i really dont like this why do i do this to myself why i require mental help please somebody this is a long string</p>
+                    <br>
+                    <span class="bottomright"><a style="color:white; display: inline-block;" href="blog/${file}">read
+                            now ></a></span>
+                    <span class="date noindent bottomleft">Aug 04 2022</span>
+                </div>
+                <div class="post">
+                    <h3>why does css exist</h3>
+                    <span class="author">Jack Anderson</span>
+                    <p>ok no this ones invalid css is incredibly important to website design, but i digress</p>
+                    <br>
+                    <span class="bottomright"><a style="color:white; display: inline-block;" href="blog/${file}">read now ></a></span>
+                    <span class="date noindent bottomleft">Aug 04 2022</span>
+                </div>
+                <div class="post">
+                    <h3>last one finally</h3>
+                    <span class="author">Jeff The Rock</span>
+                    <p>yay its the last description i can rest in peace now wait no i still have to actually do the css
+                    </p>
+                    <br>
+                    <span class="bottomright"><a style="color:white;" href="blog/${file}">read now ></a></span>
+                    <span class="date noindent bottomleft">Aug 04 2022</span>
+                </div>
