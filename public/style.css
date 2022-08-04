@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Code+Pro&display=swap');
+
+/* universal stuff */
+
+body {
+    background-color: black;
+    color: white;
+    font-family: 'Source Code Pro', monospace;
+    padding: 2.5%;
+}
+
+h1 {
+    font-weight: bold;
+}
+
+a {
+    color: rgb(38, 0, 173);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* change text highlight */
+
+::selection {
+    color: red;
+    background: yellow;
+}
+
+
+
+/* blog mainpage stuff */
+
+.posts {
+    border-radius: 16px;
+    background-color: rgb(38, 0, 173);
+    padding: 2%;
+    margin-bottom: 2%;
+    width: 25%;
+}
+
+.post {
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-bottom: 10px;
+    border-color: rgb(38, 0, 155);
+    border-style: solid;
+    border-radius: 16px;
+}
+
+/* lighter text options mainly for blog or subtitles */
+
+.date {
+    font-size: 0.8em;
+    color: rgb(155, 155, 155);
+}
+
+.tagline {
+    color: rgb(200, 200, 200);
+}
+
+/* for embedding code */
+.code {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.8em;
+    color: rgb(155, 155, 155);
+    background-color: rgb(25,25,25);
+    border-radius: 8px;
+    padding: 1.25%;
+}
+
+/* Three image containers (use 25% for four, and 50% for two, etc) */
+* {
+    box-sizing: border-box;
+  }
+  
+  .column {
+    float: left;
+    width: 200px;
+    padding: 5px;
+  }
+  
+  /* Clearfix (clear floats) */
+  .row::after {
+    content: "";
+    clear: both;
+    display: table;
+  }
+  
+
+  /* Responsive layout - makes the three columns stack on top of each other instead of next to each other */
+  @media screen and (max-width: 500px) {
+    .column {
+      width: 100%;
+    }
+  }
