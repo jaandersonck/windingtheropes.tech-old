@@ -3,12 +3,12 @@ const fs = require('fs')
 const path = require('path')
 
 const tmp = 'blog_template.html'
-const out = 'public/blog'
+const out = path.join(__dirname, 'public', 'blog', 'posts')
 function main(blogfile) {
     let outPath;
     if (fs.existsSync(path.join(__dirname, out))) { outPath = path.join(__dirname, out) }
     else if (fs.existsSync(out)) { outPath = out }
-    else { return 1};
+    else { console.log("out path not found"); return 1};
 
     let date = new Date(Date.now())
 
@@ -16,18 +16,18 @@ function main(blogfile) {
     let pathToBlogfile;
     if (fs.existsSync(path.join(__dirname, blogfile))) { pathToBlogfile = path.join(__dirname, blogfile) }
     else if (fs.existsSync(blogfile)) { pathToBlogfile = blogfile }
-    else { return 1};
+    else { console.log("blogfile doesnt exist"); return 1};
 
     let pathToTemplate;
     if (fs.existsSync(path.join(__dirname, tmp))) { pathToTemplate = path.join(__dirname, tmp) }
     else if (fs.existsSync(tmp)) { pathToTemplate = tmp }
-    else { return 1};
+    else { console.log("path to template"); return 1};
 
     // READ FILES
     let blogfileContents = fs.readFileSync(pathToBlogfile).toString()
-    if (!blogfileContents) return 1;
+    if (!blogfileContents) {console.log("blogfile has no content"); return 1};
     const sections = blogfileContents.split('===BEGIN_DOCUMENT===')
-    if (sections.length < 2) return 1;
+    if (sections.length < 2) {console.log("not 2 sections"); return 1}
     const configLines = sections[0].split('\n')
     const blogfileLines = sections[1].split('\n');
 
@@ -106,7 +106,7 @@ function main(blogfile) {
 
     config.timestamp = date.getTime();
     let folderPath = path.join(out, config.title.split(' ').join('_').toLowerCase())
-    fs.mkdirSync(folderPath, { recursive: true });
+    fs.mkdirSync(`${folderPath}`);
     fs.writeFileSync(path.join(folderPath, 'post.html'), templateHtml.replace("{BODY}", bodyHtml.join('\n')))
     fs.writeFileSync(path.join(folderPath, 'data.json'), JSON.stringify(config, null, 2))
 
