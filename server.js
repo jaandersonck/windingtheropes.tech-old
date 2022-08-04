@@ -14,11 +14,12 @@ var blogHome;
 function getPostElement(title, description, file, date) {
     return `
     <div class="post">
-        <h3>${title}</h3>
-        <p>${description}</p>
-        <a style="color:white; display: inline-block;" href="blog/${file}">read now ></a>
-        <span class="date noindent">${date}</span>
-    </div>
+    <h3>${title}</h3>
+    <p>${description}</p>
+    <br>
+    <span class="bottomright"><a style="color:white; display: inline-block;" href="blog/${file}">read now ></a></span>
+    <span class="date noindent bottomleft">${date}</span>
+</div>
     `
 }
 
