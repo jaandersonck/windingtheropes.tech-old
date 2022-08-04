@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Code+Pro&display=swap');
+
+/* universal stuff */
+body {
+    font-size: xx-large;
+    padding: 5%;
+}
+
+.blog {
+    padding: 5%
+}
+
+h1 {
+    font-weight: bold;
+}
+
+a {
+    font-size: 150%;
+}
+
+p {
+    text-indent: 30px;
+}
+
+.noindent {
+    text-indent: 0;
+}
+
+/* change text highlight */
+li {
+    display: inline;
+    padding-right: 10px;
+  }
+li a {
+    text-decoration: none;
+}
+li a:hover {
+    text-decoration: none;
+}
+::selection {
+    
+}
+
+
+
+/* blog mainpage stuff */
+.posts {
+    border-radius: 16px;
+    padding: 2%;
+    margin-bottom: 2%;
+    width: 100%;
+}
+
+.post {
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-bottom: 10px;
+    /* border-color: rgb(45, 8, 207); */
+    /* border-style: solid; */
+    border-radius: 16px;
+}
+
+/* lighter text options mainly for blog or subtitles */
+
+.date {
+    font-size: 0.8em;
+}
+
+.tagline {
+}
+
+/* for embedding code */
+.code {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.8em;
+    border-radius: 8px;
+    padding: 1.25%;
+}
+
+/* Three image containers (use 25% for four, and 50% for two, etc) */
+* {
+    box-sizing: border-box;
+  }
+  
+  .column {
+    float: left;
+    width: 200px;
+    padding: 5px;
+  }
+  
+  /* Clearfix (clear floats) */
+  .row::after {
+    content: "";
+    clear: both;
+    display: table;
+  }
+  
+
+  /* Responsive layout - makes the three columns stack on top of each other instead of next to each other */
+  @media screen and (max-width: 500px) {
+    .column {
+      width: 100%;
+    }
+  }
+

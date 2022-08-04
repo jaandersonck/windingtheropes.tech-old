@@ -7,22 +7,22 @@ body {
     font-family: 'Source Code Pro', monospace;
     padding: 2.5%;
 }
-@media screen and (any-hover: none) {
+/* @media screen and (any-hover: none) {
     body {
         font-size: xx-large;
         padding: 5%;
     }
-}
+} */
 
 .blog {
     padding-left: 25%;
     padding-right: 25%;
 }
-@media screen and (any-hover: none) {
+/* @media screen and (any-hover: none) {
     .blog {
         padding: 5%;
     }
-}
+} */
 
 h1 {
     font-weight: bold;
@@ -65,11 +65,11 @@ p {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
 }
-@media screen and (any-hover: none) {
+/* @media screen and (any-hover: none) {
     .posts {
         width: 100%;
     }
-}
+} */
 
 .awhite {
     color: white;
@@ -120,6 +120,10 @@ p {
     float: right;
 }
 
+.author {
+    font-size: 0.8em;
+}
+
 .tagline {
     color: rgb(200, 200, 200);
 }
@@ -152,6 +156,17 @@ p {
     display: table;
   }
   
+  /* Navbar */
+  li {
+    display: inline;
+    padding-right: 10px;
+  }
+  li a {
+    text-decoration: none;
+  }
+  li a:hover {
+    text-decoration: underline;
+  }
 
   /* Responsive layout - makes the three columns stack on top of each other instead of next to each other */
   @media screen and (max-width: 500px) {
@@ -159,11 +174,4 @@ p {
       width: 100%;
     }
   }
-
-  @media screen and (any-hover: none) {
-    body {
-        font-size: xx-large;
-        padding: 5%;
-    }
-}
 
