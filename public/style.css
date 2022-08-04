@@ -79,8 +79,6 @@ p {
 .date {
     font-size: 0.8em;
     color: rgb(200, 200, 200);
-    display: inline;
-    float: right;
 }
 
 .author {
@@ -120,14 +118,14 @@ p {
   }
   
   /* Navbar */
-  li {
+  .nav {
     display: inline;
     padding-right: 10px;
   }
-  li a {
+   .nav a {
     text-decoration: none;
   }
-  li a:hover {
+  .nav a:hover {
     text-decoration: underline;
   }
 
