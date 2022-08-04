@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+        <loc>https://windingtheropes.tech/</loc>
+        <lastmod>2022-08-04T12:32:53+00:00</lastmod>
+    </url>
+    <url>
+        <loc>https://windingtheropes.tech/blog</loc>
+        <lastmod>2022-08-04T13:30:34+00:00</lastmod>
+    </url>
+    <url>
+        <loc>https://windingtheropes.tech/portfolio</loc>
+        <lastmod>2022-08-04T12:32:57+00:00</lastmod>
+    </url>
+    <url>
+        <loc>https://windingtheropes.tech/contact</loc>
+        <lastmod>2022-08-04T12:32:30+00:00</lastmod>
+    </url>
+    <url>
+        <loc>https://windingtheropes.tech/blog/i_guess_i_forgot_what_oop_was</loc>
+        <lastmod>2022-08-04T12:26:30+00:00</lastmod>
+    </url>
+    <url>
+        <loc>https://windingtheropes.tech/blog/can_you_even_call_this_dynamic</loc>
+        <lastmod>2022-08-04T12:32:35+00:00</lastmod>
+    </url>
+    <url>
+        <loc>https://windingtheropes.tech/blog/accessibility-shortcut-workaround</loc>
+        <lastmod>2022-08-04T12:32:41+00:00</lastmod>
+    </url>
+</urlset>
