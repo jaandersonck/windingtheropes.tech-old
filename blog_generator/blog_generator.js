@@ -50,7 +50,18 @@ function main(blogfile) {
         }
         return c;
     })()
+    let edit = false;
     if (!config.title || !config.description || !config.tagline) return 1;
+    let folderPath = path.join(out, config.title.split(' ').join('_').toLowerCase()).trim()
+    if(fs.existsSync(folderPath)) {
+        console.log("folder already exists, continuing as edit.")
+        if(!fs.existsSync(path.join(folderPath, 'post.html')) || !fs.existsSync(path.join(folderPath, 'data.json'))) {console.log("folder is not a valid blog post"); return 1}
+        let existingDate = JSON.parse(fs.readFileSync(path.join(folderPath, 'data.json')).toString()).timestamp
+        if(!existingDate) {console.log("timestamp nonexistant"); return 1}
+        date = new Date(existingDate)
+        edit = true;
+        config.edited = new Date(Date.now()).getTime()
+    }
 
     let templateContents = fs.readFileSync(pathToTemplate).toString()
     let templateHtml = templateContents;
@@ -118,8 +129,9 @@ function main(blogfile) {
     }
 
     config.timestamp = date.getTime();
-    let folderPath = path.join(out, config.title.split(' ').join('_').toLowerCase()).trim()
-    fs.mkdirSync(folderPath, { recursive: true });
+    if(!edit){
+        fs.mkdirSync(folderPath);
+    }
     fs.writeFileSync(path.join(folderPath, 'post.html'), templateHtml.replace("{BODY}", bodyHtml.join('\n')))
     fs.writeFileSync(path.join(folderPath, 'data.json'), JSON.stringify(config, null, 2))
 
