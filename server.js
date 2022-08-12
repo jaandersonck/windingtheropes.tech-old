@@ -22,20 +22,31 @@ function getPostElement(title, description, file, date, author) {
     `
 }
 
-let months = [
-    'Jan',
-    'Feb',
-    'Mar',
-    'Apr',
-    'May',
-    'Jun',
-    'Jul',
-    'Aug',
-    'Sept',
-    'Oct',
-    'Nov',
-    'Dec'
-]
+function getDateString(d) {
+    let months = [
+        'Jan',
+        'Feb',
+        'Mar',
+        'Apr',
+        'May',
+        'Jun',
+        'Jul',
+        'Aug',
+        'Sep',
+        'Oct',
+        'Nov',
+        'Dec'
+    ]
+    // yyyy-mm-dd
+    const DATE = d.toISOString().split('T')[0].split('-');
+    
+    const month = DATE[1] // returns the actual month number, not the index
+    const day = DATE[2]
+    const year = DATE[0]
+
+    // since this is the actual month number and not the index we need to subtract 1 to make it the index (since there's no month 0)
+    return `${months[parseInt(month)-1]} ${day} ${year}`
+}
 function loadBlog() {
     //YY MM DD
     var blog = fs.readFileSync(`${publicDir}/blog/blog.html`).toString()
@@ -44,15 +55,11 @@ function loadBlog() {
     for (let folder of postsDir){ 
         if(folder == 'latest') {continue}
         const data = JSON.parse(fs.readFileSync(`${publicDir}/blog/posts/${folder}/data.json`));
-        var date = data.date.split('-')
-        var month = months[parseInt(date[1]) - 1]
-        var day = date[2]
-        var year = date[0]
-        var dateString = `${month} ${day} ${year}`
+        let dateString = getDateString(new Date(data.timestamp))
 
-        postsList.push([data.date, getPostElement(data.title, data.description, folder, dateString), folder])
+        postsList.push([data.timestamp, getPostElement(data.title, data.description, folder, dateString), folder])
         postsList.sort((a, b) => {
-            return new Date(b[0]) - new Date(a[0])
+            return b[0] - a[0]
         });
 
         app.get(`/blog/${folder}`, (req, res) => {

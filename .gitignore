@@ -1,3 +1,4 @@
 update_site.bat
 update_site.sh
-node_modules/
+node_modules
+package-lock.json
