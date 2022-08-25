@@ -2,6 +2,11 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
+        <script>
+            function justdoit() {
+                var clicks = 0; document.getElementById("copy").onclick = function() { clicks++; if(clicks > 5) { clicks = 0; window.location.replace(`./media/coding.png`); }}
+            }
+        </script>
         <title>Jack Anderson</title>
         <link rel="stylesheet" href="../style.css">
         <link rel="stylesheet" media="screen and (any-hover: none)" href="../mobile.css">
@@ -19,6 +24,6 @@
         <br>
     </body>
     <footer>
-        <p class="noindent">&copy; 2022 Jack Anderson, windingtheropes</p>
+        <p id="copy" onclick="justdoit()" class="noindent">&copy; 2022 Jack Anderson, windingtheropes</p>
     </footer>
 </html>
