@@ -6,6 +6,9 @@ body {
     color: white;
     font-family: 'Source Code Pro', monospace;
     padding: 2.5%;
+
+    padding-left: 25%;
+    padding-right: 25%;
 }
 /* @media screen and (any-hover: none) {
     body {
@@ -14,10 +17,10 @@ body {
     }
 } */
 
-.blog {
+/* .blog {
     padding-left: 25%;
     padding-right: 25%;
-}
+} */
 /* @media screen and (any-hover: none) {
     .blog {
         padding: 5%;
@@ -28,8 +31,18 @@ h1 {
     font-weight: bold;
 }
 
+.nametitle {
+  color: white;
+  transition: 250ms;
+}
+
+.nametitle:hover {
+  /* text-decoration: underline; */
+  box-shadow: 0 2px 0 0 white;
+  transition: 250ms;
+}
+
 a {
-    color: rgb(45, 8, 207);
     font-weight: bold;
     text-decoration: none;
 }
@@ -45,8 +58,8 @@ p {
 /* change text highlight */
 
 ::selection {
-    color: red;
-    background: yellow;
+    color: black;
+    background: white;
 }
 
 /* width */
@@ -141,13 +154,33 @@ p {
     display: inline;
     padding-right: 10px;
   }
-   .nav a {
+  .nav a {
+    transition: 250ms;
+    border-radius: 2em;
+    padding: 0.5em 1em;
+    color: rgb(45, 8, 207);
+    font-weight: bold;
     text-decoration: none;
   }
-  .nav a:hover {
-    text-decoration: underline;
-  }
 
+  hr {
+    height: 0.5px;
+    border-color: rgb(200, 200, 200);
+    border-radius: 5px;
+  }
+  
+  .nav a:hover {
+    background-color: rgb(45, 8, 207);
+    color: white;
+    text-decoration: none;
+  }
+  
+  .nav a.active {
+    background-color: rgb(45, 8, 207);
+    color: white;
+    text-decoration: none;
+  }
+  
   /* Responsive layout - makes the three columns stack on top of each other instead of next to each other */
   @media screen and (max-width: 500px) {
     .column {

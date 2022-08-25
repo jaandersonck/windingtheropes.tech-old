@@ -102,7 +102,7 @@ function includesIgnore(str, dir = false) {
     return false;
 }
 function serveFiles()
-{
+{   
     function readDir(dir) {
         let dirFiles = fs.readdirSync(dir)
         let safePath = dir.replace(`${publicDir}`, '')
