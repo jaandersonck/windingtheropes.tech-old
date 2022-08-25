@@ -150,6 +150,10 @@ p {
     display: table;
   }
   
+  .readnow {
+    color:white
+  }
+
   /* Navbar */
   .nav {
     display: inline;
