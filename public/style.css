@@ -125,14 +125,27 @@ p {
     color: rgb(200, 200, 200);
 }
 
-/* for embedding code */
-.code {
+/* for embedding multiline code */
+code {
     font-family: 'Source Code Pro', monospace;
     font-size: 0.8em;
     color: rgb(155, 155, 155);
     background-color: rgb(25,25,25);
-    border-radius: 8px;
-    padding: 1.25%;
+    border-radius: 4px;
+    padding: 2px;
+    text-indent: 0;
+}
+
+lcode {
+    /* font-size: 0.8em; */
+    width:fit-content;
+    color: rgb(155, 155, 155);
+    background-color: rgb(25,25,25);
+    border-radius: 4px;
+    padding-top: 1px;
+    padding-bottom: 1px;
+    padding-left: 2px;
+    padding-right: 2px;
 }
 
 /* Three image containers (use 25% for four, and 50% for two, etc) */

@@ -27,8 +27,23 @@ function loadBlog() {
     for (const folder of postsDir){ 
         // latest is reserved for the latest post route, and is skipped for good measure
         if(folder == 'latest') {continue}
+        
+        // Get the .post file in the directory, if it exists.
+        const postFile = (() => {
+            for(const file of fs.readdirSync(path.join(blogDir, 'posts', folder)))
+            {
+                if(file.endsWith('.post'))
+                {
+                    return file
+                }
+                else {
+                    continue
+                }
+            }
+            return undefined
+        })()
 
-        const data = JSON.parse(fs.readFileSync(`${blogDir}/posts/${folder}/data.json`));
+        const data = JSON.parse(fs.readFileSync(path.join(blogDir, 'posts', folder, 'data.json')));
         const dateString = getDateString(new Date(data.timestamp))
 
         postsList.push([data.timestamp, getPostElement(data.title, data.description, folder, dateString), folder])
