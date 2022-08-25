@@ -53,6 +53,7 @@ function main(blogfile) {
     let edit = false;
     if (!config.title || !config.description || !config.tagline) return 1;
     let folderPath = path.join(out, config.title.split(' ').join('_').toLowerCase()).trim()
+    let route = config.title.split(' ').join('_').toLowerCase()
     if(fs.existsSync(folderPath)) {
         console.log("folder already exists, continuing as edit.")
         if(!fs.existsSync(path.join(folderPath, 'post.html')) || !fs.existsSync(path.join(folderPath, 'data.json'))) {console.log("folder is not a valid blog post"); return 1}
@@ -106,6 +107,8 @@ function main(blogfile) {
         .replace("{TAGLINE}", config.tagline.trim())
         .replace("{DATE}", getDateString(date))
         .replace("{TIME}", getTimeString(date))
+        .replace("{DESCRIPTION}", config.description.trim())
+        .replace("{ROUTE}", route)
 
     // BEGIN LINE PARSER
     blogfileLines.shift()
