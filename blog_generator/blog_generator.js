@@ -3,8 +3,8 @@ const fs = require('fs')
 const path = require('path')
 
 const tmp = 'blog_template.html'
-const out = path.join('..', 'public', 'blog', 'posts')
-console.log(out)
+const out = path.join('..', 'src', 'blog', 'posts')
+
 function main(blogfile) {
     let outPath;
     if (fs.existsSync(path.join(__dirname, out))) { outPath = path.join(__dirname, out) }

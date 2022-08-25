@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <link rel="shortcut icon" href="media/favicon.ico" type="image/vnd.microsoft.icon">
+        <title>Re-React - the notebook</title>
+        <link rel="stylesheet" href="../style.css">
+        <link rel="stylesheet" media="screen and (any-hover: none)" href="../mobile.css">
+
+        <meta propery="og:type" content="website">
+        <meta propery="og:url" content="https://windingtheropes.tech/blog/re-react">
+        <meta property="og:title" content="Re-React">
+        <meta property="og:description" content="To be or not to be [a react website].">
+    </head>
+    <body class="blog">
+        <a href="../blog">< back</a>
+        <h1>Re-React</h1>
+        <p class="date noindent">August 25, 2022 | 11:52 PM</p> 
+        <p class="tagline noindent">make a decision.</p> 
+        <br>
+        <p>A while ago I said that I would be redesigning this website soon with React, the dynamic web framework. I got as far as moving most of the site, then approached the blog, where I realized that React is build for single page apps. And surely I could have worked around that, and not knowing React at all contributes to me thinking doing certain things would be more complicated than others. But in the end, it came down to the fact that windingtheropes.tech is not a server oriented website, or even very dynamic at that. I can do all the rendering server side then send it to the client and get the performance of a [basically] completely static website. Plus I wrote lots of code that caters to exactly what I need.</p>
+<p>That was a cool paragraph, but it must be unpacked.</p>
+<h3>judge a book by its cover</h3>
+<p class="tagline noindent">and its first few pages</p>
+<p>The point of all of this is to say that I'm going back on my decision of moving this site to be dynamic, for a few reasons.</p>
+<h4>1. this is not a dynamic website</h4>
+<p>Let's be real: windingtheropes.tech is not a dynamic website, everything is static. Everything that could be called dynamic can be generated server side, and like mentioned earlier, I can reap the benefits of a more performant static website.</p>
+<h4>2. react is for single page apps</h4>
+<p>I know, there are tons of ways to make multi-page apps with React, and BrowserRouter was one of the features I used. After some finnicky stuff, I used HashRouter, which would append # to the root of every url. That could also be fixed, inside my Nginx server with what looked like a simple solution. But in the end, my website is not a single page app, and isn't very <strong>react</strong>ive. They just go together, and my website has neither.</p>
+<h4>3. came running back to express</h4>
+<p>Of course, I had to use Express to serve this project, so I looked into serving React with express, which in itself isn't very hard, if you get past the router 'problems'.  Next with this was finding tutorials on meta tags, which involved injecting html from express into the built React website. This didn't scare me off, but as I read more, I realized a lot of this is what I'm already doing, or could easily add onto my current code. React is just nice looking boilerplate with a small performance hit. I can make my own solution.</p>
+<h3>call it what you want, I call it a solution</h3>
+<p>I don't need all the features of React, and I already have a few hundred lines of code powering my blog and the rest of the website exactly how I'd like it to be. I can manage formatting/rendering html in custom code, and really, anything can be done in React can be done in javascript, and more tailored at that.</p>
+<p>I'm not creating a web-framework or the next React, but I'd rather take this as more of a learning experience, a bit of a challenge, and this comes with a head start, and the really nice Express framework behind every part.</p>
+<h3></h3>
+<p>In similar terms, I've decided to give my little 'website engine' a name, Cobalt. Maybe it will come to GitHub at a later time.</p>
+    </body>
+    <footer>
+        <p class="noindent">&copy; 2022 Jack Anderson, windingtheropes</p>
+    </footer>
+</html>
