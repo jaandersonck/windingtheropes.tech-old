@@ -7,7 +7,6 @@ EXPOSE 80
 
 COPY . .
 
-RUN npm i npm
 RUN npm install
 
 CMD ["node", "server/server.js"]
