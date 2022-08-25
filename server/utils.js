@@ -1,3 +1,8 @@
+// COBALT UTILITIES
+// 2022 JACK ANDERSON, WINDINGTHEROPES
+
+// THESE UTILITIES ARE BUILT TO HELP STREAMLINE CERTAIN TASKS
+
 module.exports.getDateString = (d) => {
     let months = [
         'Jan',

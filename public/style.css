@@ -32,13 +32,16 @@ h1 {
 }
 
 .nametitle {
-  color: white;
+  background-color: white;
+  color: black;
   transition: 250ms;
+  border-radius: 5px;
+  padding: 5px;
 }
 
 .nametitle:hover {
-  /* text-decoration: underline; */
-  box-shadow: 0 2px 0 0 white;
+  text-decoration: underline;
+  /* box-shadow: 0 2px 0 0 white; */
   transition: 250ms;
 }
 
