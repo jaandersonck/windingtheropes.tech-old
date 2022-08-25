@@ -1,0 +1,191 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Code+Pro&display=swap');
+
+/* universal stuff */
+body {
+    background-color: black;
+    color: white;
+    font-family: 'Source Code Pro', monospace;
+    padding: 2.5%;
+
+    padding-left: 25%;
+    padding-right: 25%;
+}
+/* @media screen and (any-hover: none) {
+    body {
+        font-size: xx-large;
+        padding: 5%;
+    }
+} */
+
+/* .blog {
+    padding-left: 25%;
+    padding-right: 25%;
+} */
+/* @media screen and (any-hover: none) {
+    .blog {
+        padding: 5%;
+    }
+} */
+
+h1 {
+    font-weight: bold;
+}
+
+.nametitle {
+  color: white;
+  transition: 250ms;
+}
+
+.nametitle:hover {
+  /* text-decoration: underline; */
+  box-shadow: 0 2px 0 0 white;
+  transition: 250ms;
+}
+
+a {
+    font-weight: bold;
+    text-decoration: none;
+    color:rgb(45, 8, 207);
+}
+
+p {
+    text-indent: 30px;
+}
+
+.noindent {
+    text-indent: 0;
+}
+
+/* change text highlight */
+
+::selection {
+    color: black;
+    background: white;
+}
+
+/* width */
+::-webkit-scrollbar {
+    width: 10px;
+  }
+  
+  /* Track */
+  ::-webkit-scrollbar-track {
+    background: #000;
+  }
+  
+  /* Handle */
+  ::-webkit-scrollbar-thumb {
+    background: #fff;
+    border-radius: 8px;
+  }
+  
+  /* Handle on hover */
+  /* ::-webkit-scrollbar-thumb:hover {
+    
+  } */
+
+/* blog mainpage stuff */
+.posts {
+    border-radius: 16px;
+    background-color: rgb(45, 8, 207);
+    padding: 2%;
+    margin-bottom: 2%;
+    width: 50%;
+}
+/* @media screen and (any-hover: none) {
+    .posts {
+        width: 100%;
+    }
+} */
+
+.post {
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-bottom: 10px;
+    /* border-color: rgb(45, 8, 207); */
+    /* border-style: solid; */
+    border-radius: 16px;
+}
+
+/* lighter text options mainly for blog or subtitles */
+
+.date {
+    font-size: 0.8em;
+    color: rgb(200, 200, 200);
+}
+
+.author {
+    font-size: 0.8em;
+}
+
+.tagline {
+    color: rgb(200, 200, 200);
+}
+
+/* for embedding code */
+.code {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.8em;
+    color: rgb(155, 155, 155);
+    background-color: rgb(25,25,25);
+    border-radius: 8px;
+    padding: 1.25%;
+}
+
+/* Three image containers (use 25% for four, and 50% for two, etc) */
+* {
+    box-sizing: border-box;
+  }
+  
+  .column {
+    float: left;
+    width: 200px;
+    padding: 5px;
+  }
+  
+  /* Clearfix (clear floats) */
+  .row::after {
+    content: "";
+    clear: both;
+    display: table;
+  }
+  
+  /* Navbar */
+  .nav {
+    display: inline;
+    padding-right: 10px;
+  }
+  .nav a {
+    transition: 250ms;
+    border-radius: 2em;
+    padding: 0.5em 1em;
+    color: rgb(45, 8, 207);
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  hr {
+    height: 0.5px;
+    border-color: rgb(200, 200, 200);
+    border-radius: 5px;
+  }
+  
+  .nav a:hover {
+    background-color: rgb(45, 8, 207);
+    color: white;
+    text-decoration: none;
+  }
+  
+  .nav a.active {
+    background-color: rgb(45, 8, 207);
+    color: white;
+    text-decoration: none;
+  }
+  
+  /* Responsive layout - makes the three columns stack on top of each other instead of next to each other */
+  @media screen and (max-width: 500px) {
+    .column {
+      width: 100%;
+    }
+  }
+
