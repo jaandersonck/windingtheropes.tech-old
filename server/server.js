@@ -18,8 +18,6 @@ const srcDir = path.join(__dirname, '..', 'src')
 
 const blogDir = path.join(srcDir, 'blog')
 
-const ignore = fs.readFileSync(path.join(publicDir, '.ignore')).toString().split('\n')
-
 function loadBlog() {
     const postsDir = fs.readdirSync(`${blogDir}/posts`)
     let blogLandingHtml = fs.readFileSync(`${blogDir}/blog.html`).toString()
@@ -58,24 +56,6 @@ function loadBlog() {
     })
 }
 
-function includesIgnore(str, dir = false) {
-    if (dir) {
-        for (let i in ignore) {
-            if (`${str}/`.includes(ignore[i])) {
-                return true;
-            }
-        }
-    }
-    else {
-        for (let i in ignore) {
-            if (str.includes(ignore[i])) {
-                return true;
-            }
-        }
-    }
-    return false;
-}
-
 function serveFiles()
 {   
     function readDir(dir) {
@@ -84,16 +64,8 @@ function serveFiles()
         for (let file of dirFiles) {
             let relativePath = path.join(safePath, file).replace(/\\/g, '/')
             if (fs.lstatSync(path.join(dir, file)).isDirectory()) {
-                if (includesIgnore(file, true)) {
-                    continue;
-                }
                 readDir(path.join(dir, file))
                 continue;
-            }
-            else {
-                if (includesIgnore(file) || file == '.ignore') {
-                    continue;
-                }
             }
     
             // Safe path is the path that will be used in the route, and relativepath is the exact path of the item relative to the public directory.
