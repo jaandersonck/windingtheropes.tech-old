@@ -2,7 +2,7 @@ const path = require('path')
 const fs = require('fs')
 const fse = require('fs-extra');
 const blogGeneratorDir = './blog_generator'
-const blogGenerator = require('./blog_generator/blog_generator')
+const blogGenerator = require('./server/blog_generator/blog_generator')
 
 const buildDir = path.join(__dirname, '..', 'build')
 const publicDir = './public'
@@ -11,8 +11,8 @@ const blogDir = path.join(srcDir, 'blog')
 const blogPostsDir = path.join(blogDir, 'posts')
 const publicBuildDir = path.join(buildDir, 'public')
 const blogLandingHtml = fs.readFileSync(path.join(blogDir, 'blog.html')).toString()
-const {getPostElement} = require('./html')
-const {getDateString} = require('./utils')
+const {getPostElement} = require('./server/html')
+const {getDateString} = require('./server/utils')
 if(fs.existsSync(buildDir)) fs.rmSync(buildDir, {recursive: true, force:true})
 fs.mkdirSync(buildDir)
 

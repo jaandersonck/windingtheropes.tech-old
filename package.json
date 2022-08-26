@@ -4,8 +4,8 @@
   "description": "Official website",
   "main": "server.js",
   "scripts": {
-    "build": "node server/build",
-    "start": "node run_built.js"
+    "build": "node build",
+    "start": "node run_built"
   },
   "author": "Jack Anderson",
   "license": "ISC",
