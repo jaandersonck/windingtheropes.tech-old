@@ -2,7 +2,7 @@ const path = require('path')
 const fs = require('fs')
 const fse = require('fs-extra');
 const blogGeneratorDir = './blog_generator'
-const blogGenerator = require('./server/blog_generator/blog_generator')
+const blogGenerator = require('./blog_generator/blog_generator')
 
 const buildDir = path.join(__dirname, '..', 'build')
 const publicDir = './public'
