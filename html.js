@@ -42,20 +42,17 @@ module.exports.replaceHtml = (path, keys) => {
 }
 
 // takes an input path and returns the html inside
-module.exports.loadfile = (path) => {
-    if(fs.existsSync(path) && path.endsWith('.html'))
+module.exports.importhtml = (path) => {
+    if(fs.existsSync(path))
     {
         return fs.readFileSync(path).toString().trim()
-    }
-    else {
-        if(fs.existsSync(`${path}.html`)) return fs.readFileSync(`${path}.html`).toString().trim()
     }
     return null
 } 
 // const component1 = importhtml("component1")
 
 // experimental variable passing into html
-module.exports.parse = (html, vars={}) => {
+module.exports.format = (html, vars={}) => {
     for (const [variable, value] of Object.entries(vars))
     {   
         if(html.includes(`{${variable}}`)) html = html.replace(`{${variable}}`, value)
@@ -64,14 +61,6 @@ module.exports.parse = (html, vars={}) => {
             continue
         }
     }
-
-    // var regex = /\{[^}]*\}/g
-    // const matches = [...html.matchAll(regex)]
-    // for (const m of matches) {
-    //     const match = m[0]
-    //     const query = match.substring(1).slice(0, -1)
-    //     html = html.replace(match, eval(query))
-    // }
-
+ 
     return html
 }

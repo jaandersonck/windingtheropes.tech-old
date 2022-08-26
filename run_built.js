@@ -8,7 +8,7 @@ const fs = require('fs')
 const path = require('path')
 const port = parseInt(fs.readFileSync(path.join(__dirname, 'port')).toString().trim())
 
-const { replaceHtml } = require('../server/html')
+const { replaceHtml } = require('./html')
 
 const buildDir = path.join(__dirname, 'build')
 const publicDir = path.join(__dirname, 'build', 'public')

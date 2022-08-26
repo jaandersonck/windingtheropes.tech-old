@@ -4,17 +4,16 @@
 const express = require('express')
 const app = express()
 
-
 // Libraries
 const fs = require('fs')
 const path = require('path')
-const port = parseInt(fs.readFileSync(path.join(__dirname, '..', 'port')).toString().trim())
+const port = parseInt(fs.readFileSync(path.join(__dirname, 'port')).toString().trim())
 
-const { getDateString } = require('../utils')
-const { getPostElement, replaceHtml, parse } = require('../html')
+const { getDateString } = require('./utils')
+const { getPostElement, replaceHtml, format: parse, importhtml } = require('./html')
 
-const publicDir = path.join(__dirname, '..', 'public')
-const srcDir = path.join(__dirname, '..', 'src')
+const publicDir = path.join(__dirname, 'public')
+const srcDir = path.join(__dirname, 'src')
 
 const blogDir = path.join(srcDir, 'blog')
 
@@ -48,9 +47,9 @@ function loadBlog() {
     const formattedBlogLandingHtml = blogLandingHtml.replace('{POSTS}', posts.join('\n'))
 
     // Always redirect /blog/latest to the latest post
-    const latestPostFolder = postsList.map(post => post[2])[0].toString();
+    const latestPost = postsList.map(post => post[2])[0].toString();
     app.get('/blog/latest', (req, res) => {
-        res.redirect(`/blog/${latestPostFolder}`)
+        res.redirect(`/blog/${latestPost}`)
     });
 
     app.get(`/blog`, (req, res) => {
@@ -66,22 +65,41 @@ function serveFiles()
         for (let file of dirFiles) {
             let relativePath = path.join(safePath, file).replace(/\\/g, '/')
             if (fs.lstatSync(path.join(dir, file)).isDirectory()) {
+                if(fs.existsSync(path.join(dir, file, 'index.html')))
+                {
+                    app.get(`/${dir}/${file}`, (req, res) => {
+                        res.sendFile(fs.existsSync(path.join(dir, file, 'index.html')))
+                    })
+                }
                 readDir(path.join(dir, file))
                 continue;
             }
-    
+
             // Safe path is the path that will be used in the route, and relativepath is the exact path of the item relative to the public directory.
             // Safe path removes .html for cleaner routes, but relative path still needs this to serve the associated file.
             let safeFilePath = relativePath;
-            if (safeFilePath.endsWith('.html')) {
-                safeFilePath = safeFilePath.replace('.html', '')
+            if (safeFilePath.endsWith('.htmlx')) {
+                safeFilePath = safeFilePath.replace('.htmlx', '')
+                const htmlxContent = fs.readFileSync(path.join(publicDir, relativePath)).toString()
+                const footer = importhtml('src/footer.html')
+                const nav = importhtml('src/nav.html')
+                const parsedHtmlxContent = parse(htmlxContent, {footer, nav})
+                app.get(`/${safeFilePath}`, (req, res) => {
+                    res.send(parsedHtmlxContent)
+                })
             }
-            if (safeFilePath.startsWith('/')) {
-                safeFilePath = safeFilePath.substring(1)
+            else {
+                if (safeFilePath.endsWith('.html')) {
+                    safeFilePath = safeFilePath.replace('.html', '')
+                }
+                if (safeFilePath.startsWith('/')) {
+                    safeFilePath = safeFilePath.substring(1)
+                }
+                app.get(`/${safeFilePath}`, (req, res) => {
+                    res.sendFile(`${publicDir}/${relativePath}`)
+                })
             }
-            app.get(`/${safeFilePath}`, (req, res) => {
-                res.sendFile(`${publicDir}/${relativePath}`)
-            })
+            
         }
     }
     readDir(publicDir);

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <link rel="shortcut icon" href="media/favicon.ico" type="image/vnd.microsoft.icon">
+        <title>contact - Jack Anderson</title>
+        <link rel="stylesheet" href="../style.css">
+        <link rel="stylesheet" media="screen and (any-hover: none)" href="../mobile.css">
+        <meta propery="og:type" content="website">
+        <meta propery="og:url" content="https://windingtheropes.tech/contact">
+        <meta property="og:title" content="contact">
+        <meta property="og:description" content="Let's get in touch.">
+    </head>
+    <body>
+        <div class="heading">
+            <h1><a class="nametitle" href="/">jack anderson</a></h1>
+            <div class="navbar">
+                <li class="nav"><a class="navlink" :active href="/blog">blog</a></li>
+                <li class="nav"><a class="navlink" href="/portfolio">portfolio</a></li>
+                <li class="nav"><a class="navlink active" href="/contact">contact</a></li>
+            </div>
+        </div>
+        
+    <br>
+        <h1>contact me</h1>
+        <p class="tagline noindent">let's get in touch</p> 
+        <br>
+        <p class="noindent">If you're interested in my resumé or have other inquiries, you can email me at <strong>jack@windingtheropes.tech</strong></p>
+        <br>
+    </body>
+    <footer>
+        {footer}
+    </footer>
+</html>

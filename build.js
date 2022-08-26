@@ -2,7 +2,7 @@ const path = require('path')
 const fs = require('fs')
 const fse = require('fs-extra');
 const blogGeneratorDir = './blog_generator'
-const blogGenerator = require('../blog_generator/blog_generator')
+const blogGenerator = require('./blog_generator/blog_generator')
 
 const buildDir = path.join(__dirname, 'build')
 const publicDir = './public'
@@ -11,8 +11,12 @@ const blogDir = path.join(srcDir, 'blog')
 const blogPostsDir = path.join(blogDir, 'posts')
 const publicBuildDir = path.join(buildDir, 'public')
 const blogLandingHtml = fs.readFileSync(path.join(blogDir, 'blog.html')).toString()
-const {getPostElement} = require('../server/html')
-const {getDateString} = require('../server/utils')
+const {getPostElement, format, importhtml} = require('./html')
+const {getDateString} = require('./utils')
+
+const footer = importhtml('src/footer.html')
+const nav = importhtml('src/nav.html')
+
 if(fs.existsSync(buildDir)) fs.rmSync(buildDir, {recursive: true, force:true})
 fs.mkdirSync(buildDir)
 
@@ -54,11 +58,37 @@ for (const file of fs.readdirSync(blogPostsDir))
             console.log("(error) blogfile invalid or not found")
         }
     }
-    // if(!file.endsWith('.post')) continue
-    // blogGenerator.generateBlogpostFolder(path.join(blogPostsDir, file), {ow:false, e:false, template:path.join(__dirname, "blog_generator", "blog_template.html"), out: tmpblogDir})
 }
 
-function loadBlog() {
+function buildSS() {
+    function readDir(dir) {
+        let dirFiles = fs.readdirSync(dir)
+        let safePath = dir.replace(`${publicBuildDir}`, '')
+        for (let file of dirFiles) {
+            let relativePath = path.join(safePath, file).replace(/\\/g, '/')
+            if (fs.lstatSync(path.join(dir, file)).isDirectory()) {
+                readDir(path.join(dir, file))
+                continue;
+            }
+
+            // Safe path is the path that will be used in the route, and relativepath is the exact path of the item relative to the public directory.
+            // Safe path removes .html for cleaner routes, but relative path still needs this to serve the associated file.
+            let safeFilePath = relativePath;
+
+            // Formats htmlx placeholders
+            if (file.endsWith('.htmlx')) {
+                const htmlxPath = path.join(publicBuildDir, relativePath)
+                var formatted = format(importhtml(htmlxPath), {footer})
+                const htmlPath = htmlxPath.replace(".htmlx", ".html")
+                fs.writeFileSync(htmlPath, formatted)
+                fs.rmSync(htmlxPath)
+            }
+        }
+    }
+    readDir(publicBuildDir);
+}
+
+function buildBlog() {
     var postsList = [];
     const postPages = [];
     for (const folder of fs.readdirSync(tmpblogDir)){ 
@@ -83,7 +113,7 @@ function loadBlog() {
     return {posts:postPages, landing: formattedBlogLandingHtml, latestPost}
 }
 
-const blogRes = loadBlog()
+const blogRes = buildBlog()
 fs.mkdirSync(path.join(publicBuildDir, 'blog'))
 fs.writeFileSync(path.join(buildDir, 'latestpost'), blogRes.latestPost)
 fs.writeFileSync(path.join(publicBuildDir, 'blog', 'index.html'), blogRes.landing)
@@ -93,3 +123,6 @@ for(const [key, value] of Object.entries(blogRes.posts))
 }
 
 fs.rmSync(tmpblogDir, {recursive: true, force:true})
+
+buildSS()
+
