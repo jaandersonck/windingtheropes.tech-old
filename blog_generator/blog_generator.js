@@ -55,6 +55,10 @@ function main(blogfile,  options) {
                 c.tagline = line.substring(8).trim()
                 continue
             }
+            else if (line.startsWith('CATEGORY=')) {
+                c.category = line.substring(9).trim()
+                continue
+            }
         }
         return c;
     })()

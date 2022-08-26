@@ -5,7 +5,8 @@
   "main": "server.js",
   "scripts": {
     "build": "node build",
-    "start": "node run_built"
+    "start": "node run_built",
+    "debug": "nodemon build --watch ./ && npm run start"
   },
   "author": "Jack Anderson",
   "license": "ISC",

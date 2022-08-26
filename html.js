@@ -5,16 +5,23 @@
 
 const fs = require('fs')
 const path = require("path")
-
-module.exports.getPostElement = (title, description, file, date, author) => {
-    return `
+const {filterComments} = require("./utils")
+module.exports.getPostElement = (title, description, file, date, category) => {
+    return filterComments(`
     <div class="post">
         <h3>${title}</h3>
-        <p class="date noindent">${date}</p>
+
+        // since css sucks this barely works but i thought i'd keep it here anyways
+        // <div class="post-info">
+        // <span style="font-size: 1.17em; font-weight:bold; width: 50%;">${title}</span>
+        // ${category ? `<span class="category noindent">${category}</span>` : ''}
+        // </div>
+
+        <span class="date noindent">${date}</span>
         <p>${description}</p>
         <a class="readnow" href="blog/${file}">read now ></a>
     </div>
-    `
+    `)
 }
 
 module.exports.replaceHtml = (path, keys) => {

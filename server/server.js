@@ -10,8 +10,8 @@ const port = parseInt(fs.readFileSync(path.join(__dirname, '..', 'port')).toStri
 const fs = require('fs')
 const path = require('path')
 
-const { getDateString } = require('./utils')
-const { getPostElement, replaceHtml } = require('./html')
+const { getDateString } = require('../utils')
+const { getPostElement, replaceHtml } = require('../html')
 
 const publicDir = path.join(__dirname, '..', 'public')
 const srcDir = path.join(__dirname, '..', 'src')

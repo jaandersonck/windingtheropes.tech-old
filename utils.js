@@ -28,3 +28,13 @@ module.exports.getDateString = (d) => {
     // since this is the actual month number and not the index we need to subtract 1 to make it the index (since there's no month 0)
     return `${months[parseInt(month)-1]} ${day} ${year}`
 }
+
+module.exports.filterComments = (t) => {
+    const newLines = []
+    for(const line of t.split('\n'))
+    {
+        if(line.trim().startsWith("//")) continue
+        newLines.push(line)
+    }
+    return newLines.join('\n')
+}

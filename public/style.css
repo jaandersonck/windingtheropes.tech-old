@@ -136,6 +136,19 @@ code {
     text-indent: 0;
 }
 
+.category {
+  padding: 2px 4px;
+  background-color: white;
+  color:rgb(45, 8, 207);
+  border-radius: 4px;
+  font-weight: bold;
+  float: right;
+}
+
+.post-info {
+  display: inline-flexbox;
+}
+
 lcode {
     /* font-size: 0.8em; */
     width:fit-content;
