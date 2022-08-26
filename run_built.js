@@ -3,12 +3,10 @@
 
 const express = require('express')
 const app = express()
-
-const port = 80
-
 // Libraries
 const fs = require('fs')
 const path = require('path')
+const port = parseInt(fs.readFileSync(path.join(__dirname, 'port')).toString().trim())
 
 const { replaceHtml } = require('./server/html')
 

@@ -4,7 +4,7 @@
 const express = require('express')
 const app = express()
 
-const port = 80
+const port = parseInt(fs.readFileSync(path.join(__dirname, '..', 'port')).toString().trim())
 
 // Libraries
 const fs = require('fs')
