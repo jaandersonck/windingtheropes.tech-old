@@ -58,7 +58,7 @@ app.get(`/`, (req, res) => {
 
 // LATEST BLOGPOST
 const latestpost = fs.readFileSync(path.join(buildDir, 'latestpost')).toString().trim()
-app.get(`/latest`, (req, res) => {
+app.get(`/blog/latest`, (req, res) => {
     res.redirect(`/blog/${latestpost}`)
 })
 
