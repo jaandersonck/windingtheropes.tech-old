@@ -29,19 +29,6 @@ function loadBlog() {
         if(folder == 'latest') {continue}
         
         // Get the .post file in the directory, if it exists.
-        const postFile = (() => {
-            for(const file of fs.readdirSync(path.join(blogDir, 'posts', folder)))
-            {
-                if(file.endsWith('.post'))
-                {
-                    return file
-                }
-                else {
-                    continue
-                }
-            }
-            return undefined
-        })()
 
         const data = JSON.parse(fs.readFileSync(path.join(blogDir, 'posts', folder, 'data.json')));
         const dateString = getDateString(new Date(data.timestamp))
