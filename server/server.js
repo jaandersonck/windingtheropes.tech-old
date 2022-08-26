@@ -4,14 +4,14 @@
 const express = require('express')
 const app = express()
 
-const port = parseInt(fs.readFileSync(path.join(__dirname, '..', 'port')).toString().trim())
 
 // Libraries
 const fs = require('fs')
 const path = require('path')
+const port = parseInt(fs.readFileSync(path.join(__dirname, '..', 'port')).toString().trim())
 
 const { getDateString } = require('../utils')
-const { getPostElement, replaceHtml } = require('../html')
+const { getPostElement, replaceHtml, parse } = require('../html')
 
 const publicDir = path.join(__dirname, '..', 'public')
 const srcDir = path.join(__dirname, '..', 'src')
