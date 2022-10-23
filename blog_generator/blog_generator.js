@@ -207,7 +207,8 @@ function parseOptions() {
         return a
     })()
     var options = {
-        out: path.join('..', 'src', 'blog', 'posts'),
+        // out: path.join('..', 'src', 'blog', 'posts'),
+        out: path.join('src', 'blog', 'posts'),
         template: path.join(__dirname, 'blog_template.html'),
         ow: false,
         edit: true
