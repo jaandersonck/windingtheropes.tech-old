@@ -31,27 +31,39 @@ function serveFiles()
                 readDir(path.join(dir, file))
                 continue;
             }
-    
-            // Safe path is the path that will be used in the route, and relativepath is the exact path of the item relative to the public directory.
-            // Safe path removes .html for cleaner routes, but relative path still needs this to serve the associated file.
-            if(file.toLowerCase().endsWith("index.html")) continue
-            let safeFilePath = relativePath;
-            if (safeFilePath.endsWith('.html')) {
-                safeFilePath = safeFilePath.replace('.html', '')
-            }
-            if (safeFilePath.startsWith('/')) {
-                safeFilePath = safeFilePath.substring(1)
-            }
-            app.get(`/${safeFilePath}`, (req, res) => {
+            
+            // Truncated path is the cleaned up relative path: initial / removed so it can be substituted into the app.get like `/${truncatedPath}`, .html removed from the end
+            // Relative path is relative to the public dir, and is the path combined with public dir used to serve files
+
+            // if(file.toLowerCase().endsWith("index.html")) continue
+
+            const truncatedPath = (() => {
+                let t = relativePath
+                t = (() => {
+                    if(t.endsWith('.html')) {
+                        let s = t.split('.')
+                        s.pop()
+                        s = s.join('.')
+                        return s
+                    }
+                    return t
+                })()
+                
+                if(t.startsWith('/')) t = t.substring(1)
+                return t
+            })();
+        
+            app.get(`/${truncatedPath}`, (req, res) => {
                 res.sendFile(`${publicDir}/${relativePath}`)
             })
         }
     }
     readDir(publicDir);
 }
+
 // ROOT
 app.get(`/`, (req, res) => {
-    res.sendFile(`${publicDir}/index.html`)
+    res.sendFile(path.join(publicDir, 'index.html'))
 })
 
 // LATEST BLOGPOST
@@ -63,12 +75,12 @@ app.get(`/blog/latest`, (req, res) => {
 // STATIC FILE SERVING FROM PUBLIC DIR
 serveFiles();
 
-// NOT FOUND ROUTE
+// 404
 app.get('*', function (req, res) {
-    console.log(`(warning) ${req.url} not found`)
+    console.log(`\x1b[31m[Error] ${req.url} not found\x1b[0m`)
     res.send(replaceHtml( path.join(publicDir, '404.html'), [['{URL}', req.url]] ))
 });
 
 app.listen(port, () => {
-    console.log(`(info) windingtheropes.tech listening on port ${port}`)
+    console.log(`\x1b[36m[Info] windingtheropes.tech listening on port ${port}\x1b[0m`)
 })

@@ -1,6 +1,6 @@
 // COBALT
 // 2022 CREATED BY JACK ANDERSON, WINDINGTHEROPES
-
+// SERVER IS GENERALLY DEPECATED IN FAVOUR OF BUILDING
 const express = require('express')
 const app = express()
 
