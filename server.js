@@ -5,19 +5,29 @@ const express = require('express')
 const app = express()
 // Libraries
 const fs = require('fs')
+const { dirname } = require('path')
 const path = require('path')
 const port = parseInt(fs.readFileSync(path.join(__dirname, 'port')).toString().trim())
 
 const { replaceHtml } = require('./html')
 
-const buildDir = path.join(__dirname, 'build')
-const publicDir = path.join(__dirname, 'build', 'public')
+const buildDir = path.join(__dirname, 'build', 'public')
+
+// ROOT
+app.get(`/`, (req, res) => {
+    return res.sendFile(path.join(buildDir, 'index.html'))
+})
+
+// BLOG LANDING
+app.get(`/blog`, (req, res) => {
+    return res.sendFile(path.join(buildDir, 'blog', 'index.html'))
+})
 
 function serveFiles()
 {   
     function readDir(dir) {
         let dirFiles = fs.readdirSync(dir)
-        let safePath = dir.replace(`${publicDir}`, '')
+        let safePath = dir.replace(`${buildDir}`, '')
         for (let file of dirFiles) {
             let relativePath = path.join(safePath, file).replace(/\\/g, '/')
             if (fs.lstatSync(path.join(dir, file)).isDirectory()) {
@@ -25,7 +35,7 @@ function serveFiles()
                 if(fs.existsSync(path.join(dir, file, 'index.html')))
                 {
                     app.get(`/${file}`, (req, res) => {
-                        res.sendFile(`${publicDir}/${path.join(relativePath, 'index.html')}`)
+                        res.sendFile(`${buildDir}/${path.join(relativePath, 'index.html')}`)
                     })
                 }
                 readDir(path.join(dir, file))
@@ -54,33 +64,32 @@ function serveFiles()
             })();
         
             app.get(`/${truncatedPath}`, (req, res) => {
-                res.sendFile(`${publicDir}/${relativePath}`)
+                res.sendFile(`${buildDir}/${relativePath}`)
             })
         }
     }
-    readDir(publicDir);
+    readDir(buildDir);
 }
+serveFiles()
 
-// ROOT
-app.get(`/`, (req, res) => {
-    res.sendFile(path.join(publicDir, 'index.html'))
-})
-
-// LATEST BLOGPOST
-const latestpost = fs.readFileSync(path.join(buildDir, 'latestpost')).toString().trim()
-app.get(`/blog/latest`, (req, res) => {
-    res.redirect(`/blog/${latestpost}`)
-})
-
-// STATIC FILE SERVING FROM PUBLIC DIR
-serveFiles();
-
-// 404
+function getBlogpost(post) {
+    const queriedPath = path.join(__dirname, `/src/blog/posts/${post}`)
+    if(fs.existsSync(queriedPath)) {
+        return fs.readFileSync(path.join(queriedPath, 'post.html')).toString()
+    }
+}
+// CATCHALL
 app.get('*', function (req, res) {
-    console.log(`\x1b[31m[Error] ${req.url} not found\x1b[0m`)
-    res.send(replaceHtml( path.join(publicDir, '404.html'), [['{URL}', req.url]] ))
+    if(req.url.startsWith("/blog/")) {
+        // BLOG CATCHALL
+        const blogRequest = req.url.replace("/blog/", "").toLowerCase()
+        return res.send(getBlogpost(blogRequest))
+    }
+    // 404
+    console.log(`\x1b[31m${req.url} not found\x1b[0m`)
+    return res.send(replaceHtml( path.join(buildDir, '404.html'), [['{URL}', req.url]] ))
 });
 
 app.listen(port, () => {
-    console.log(`\x1b[36m[Info] windingtheropes.tech listening on port ${port}\x1b[0m`)
+    console.log(`\x1b[36mcobalt listening on port ${port}\x1b[0m`)
 })
