@@ -63,7 +63,7 @@ function main(blogfile,  options) {
         return c;
     })()
     let edit = false;
-    if (!config.title || !config.description || !config.tagline) return 1;
+    if (!config.title || !config.description || !config.tagline) {console.log("(error) missing a config in the blogfile."); return 1;}
     let folderPath = path.join(out, config.title.split(' ').join('_').toLowerCase()).trim()
     let route = config.title.split(' ').join('_').toLowerCase()
     if(fs.existsSync(folderPath) && ow === false && edit == true) {
@@ -206,9 +206,10 @@ function parseOptions() {
         }
         return a
     })()
+    
     var options = {
-        // out: path.join('..', 'src', 'blog', 'posts'),
-        out: path.join('src', 'blog', 'posts'),
+        out: path.join('..', 'src', 'blog', 'posts'),
+        // out: path.join('src', 'blog', 'posts'),
         template: path.join(__dirname, 'blog_template.html'),
         ow: false,
         edit: true
