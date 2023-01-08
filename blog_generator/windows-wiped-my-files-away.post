@@ -1,5 +1,5 @@
 TITLE=Windows Wiped my Files Away
-DESCRIPTION=A missing file investigation.
+DESCRIPTION=What did Windows do this time? I'm accusing it of deleting my Virtual Machine files.
 TAGLINE=Have I lost enough data to be convinced backing up is actually important?
 ===BEGIN_DOCUMENT===
 Today's article is going to be a little bit different in an attempt to broaden the horizons of this 'journal', and just because I wanted to talk about this. As well, keep in mind that my conclusion is a hypothesis based on information I was able to gather, but is not necesarily exactly what happened. This is simply a short story about a mysterious case of missing files on my machine.
