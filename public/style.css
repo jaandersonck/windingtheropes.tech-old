@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700');
+@import url('https://fonts.googleapis.com/css2?family=Secular+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Slab');
+
+
+body {
+    margin-left: 25%;
+    margin-right: 25%;
+    font-family: 'Roboto Slab', serif;
+    font-size: 16px;
+}
+
+body.light {
+    color: black;
+}
+body.dark {
+    background-color: black;
+    color: white;
+}
+.topic {
+    font-family: 'Source Code Pro', monospace;
+    vertical-align: middle;
+    font-size: 0.8em;
+    color:white;
+    background-color: red;
+    padding: 0.25em;
+    border-radius: 0.25em;
+    text-decoration: none;
+}
+
+span.tagline + span.tagline {
+    /* margin-left: 1.25%; */
+    margin-left: 0.75em;
+}
+
+span.tagline + span.topics {
+    margin-left: 0.75em;
+}
+
+.post {
+    padding-top: 1em;
+}
+h1 {
+    padding-top: 1em;
+    line-height: 0.25em;
+    font-size: 56;
+    font-family: 'Secular One', sans-serif;
+}
+.tagline {
+    font-family: 'Source Code Pro', monospace;
+}
+body.dark .tagline {
+    color: #d1d1d1;
+}
+body.light .tagline {
+    color: #2e2e2e;
+}
