@@ -2,7 +2,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Secular+One&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Roboto+Slab');
-
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@900&display=swap');
 
 body {
     margin-left: 25%;
@@ -41,6 +41,30 @@ span.tagline + span.topics {
 .post {
     padding-top: 1em;
 }
+.nametitle {
+    color: white;
+    text-decoration: none;
+}
+.nametitle:hover {
+    text-decoration: underline;
+}
+a {
+    color: rgb(51, 51, 221);
+}
+
+.nav {
+    display: inline;
+    padding-right: 10px;
+  }
+.nav a {
+    transition: 250ms;
+    border-radius: 2em;
+    /* padding: 0.5em 1em; */
+    color: rgb(45, 8, 207);
+    font-weight: bold;
+    text-decoration: none;
+}
+
 h1 {
     padding-top: 1em;
     line-height: 0.25em;
@@ -55,4 +79,51 @@ body.dark .tagline {
 }
 body.light .tagline {
     color: #2e2e2e;
+}
+
+
+/* POST CARDS */
+.card {
+    padding-top: 32px;
+    padding-left: 3em;
+    padding-right: 3em;
+    padding-bottom: 32pt;
+    /* border-radius: 32px; */
+    background-color: white;
+    color: black;
+    transition-duration: 500ms;
+    width: 384px;
+}
+
+.card .title {
+    text-decoration: none;
+    color: black;
+    font-size: 32;
+    display: inline-block;
+    width: 200px;
+    font-weight: 900;
+}
+.card .title:hover {
+    text-decoration: underline;
+}
+
+.card .description {
+    font-size: 14;
+    font-weight: normal;
+}
+
+.card .date {
+    /* display: inline-block; */
+    font-size: 14;
+    font-weight: 900;
+    float: right;
+}
+.card .top::after {
+    content: '\a';
+    white-space: pre;
+}
+
+*::selection {
+    color:white;
+    background-color: #74695e;
 }
