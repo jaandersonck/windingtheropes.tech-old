@@ -80,7 +80,8 @@ for (let tag of blogger.tags.content) {
 }
 
 // If no auth token is found, authentication is disabled.
-const auth_token = readFileSync(join(__dirname, 'token')).toString() || undefined
+const auth_token = existsSync(join(__dirname, 'token')) ? readFileSync(join(__dirname, 'token')).toString() : undefined
+
 const isSuperUser = (req) => {
     if(!auth_token) return false
 
@@ -195,7 +196,7 @@ app.get('/api/blog/tag', (req,res) => {
     res.contentType('application/json')
 
     const tag  = (() => {
-        if(query.id) return blogger.getTags().find(t => t.id == query.id)
+        if(query.id) return blogger.tags.content.find(t => t.id == query.id)
         else if(query.name) {
             return blogger.tags.content.find(t => t.url_name == query.name)
         }
@@ -229,7 +230,7 @@ app.post('/api/blog/post/new', (req, res) => {
     const { name, author, date, topics, description, body } = req.body
     if(!(name || author || date || topics || description || body)) return res.sendStatus(400)
     if(blogger.posts.content.find(p => p.url_name == formatUrl(name))) return res.sendStatus(403)
-    
+
     blogger.posts.addPost(new Post(name, date, author, topics, body, description))
     blogger.save()
 
