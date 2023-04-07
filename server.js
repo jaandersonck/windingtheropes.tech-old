@@ -1,5 +1,5 @@
 import express, { json } from "express";
-import { readFileSync, readdirSync, lstatSync } from "fs";
+import { readFileSync, readdirSync, lstatSync, existsSync } from "fs";
 import { format, join } from "path";
 import crypto from "crypto";
 
